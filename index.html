@@ -1,250 +1,137 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ULTRON AI V2.0</title>
+<title>ULTRON AI V3.0</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#070b16;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:18px;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #263653;
-}
-.logo{font-size:22px;font-weight:bold;color:#43caff}
+body{margin:0;background:#070b16;color:#fff;font-family:Arial,sans-serif}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263653}
+.logo{font-size:21px;font-weight:bold;color:#43caff}
 .status{color:#52e6b0;font-size:12px}
-main{max-width:650px;margin:auto;padding:20px}
-h1{text-align:center;font-size:30px}
+main{max-width:680px;margin:auto;padding:18px}
+h1{text-align:center;font-size:29px}
 .sub{text-align:center;color:#92a9ca}
-.orb{
- width:145px;height:145px;border-radius:50%;
- margin:30px auto;
- background:radial-gradient(circle,#c2ffff,#168aff 35%,#17216d 70%);
- box-shadow:0 0 35px #168aff,0 0 75px #5230b8;
- animation:pulse 2.5s infinite alternate;
-}
-@keyframes pulse{
- to{transform:scale(1.07);filter:brightness(1.3)}
-}
-.panel{
- background:#101a2c;padding:17px;
- border:1px solid #283d5d;border-radius:18px;
- margin-top:20px;
-}
-#chat{height:260px;overflow:auto}
-.msg{
- padding:12px;margin:10px 0;border-radius:12px;
- line-height:1.5;font-size:14px;white-space:pre-wrap;
-}
+.orb{width:145px;height:145px;border-radius:50%;margin:28px auto;background:radial-gradient(circle,#c2ffff,#168aff 35%,#17216d 70%);box-shadow:0 0 35px #168aff,0 0 75px #5230b8;animation:pulse 2.5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.07);filter:brightness(1.3)}}
+.panel{background:#101a2c;padding:16px;border:1px solid #283d5d;border-radius:18px;margin-top:18px}
+#chat{height:330px;overflow:auto}
+.msg{padding:12px;margin:10px 0;border-radius:12px;line-height:1.55;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot{background:#172d4b}
 .user{background:#29385c;text-align:right}
 .inputrow{display:flex;gap:7px;margin-top:12px}
-input{
- min-width:0;flex:1;padding:13px;
- border-radius:10px;background:#080f20;
- color:white;border:1px solid #355078;
-}
-button{
- border:0;border-radius:10px;padding:12px;
- background:#168aff;color:white;font-weight:bold;
-}
-.controls{display:flex;gap:10px;margin-top:15px}
+input{min-width:0;flex:1;padding:13px;border-radius:10px;background:#080f20;color:white;border:1px solid #355078;font-size:15px}
+button{border:0;border-radius:10px;padding:12px;background:#168aff;color:white;font-weight:bold;font-size:14px}
+.controls{display:flex;gap:9px;margin-top:12px}
 .controls button{flex:1}
 .secondary{background:#273956}
 .voice{background:#633de0}
-.note{
- color:#91a8c6;font-size:12px;line-height:1.6;
- margin-top:15px;
-}
-footer{text-align:center;color:#61738e;padding:25px;font-size:12px}
+.search{background:#087f69}
+.note{color:#91a8c6;font-size:12px;line-height:1.6;margin-top:14px}
+a{color:#72caff}
+footer{text-align:center;color:#61738e;padding:22px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">◈ ULTRON AI</div>
- <div class="status">● V2.0 ONLINE</div>
+ <div class="status" id="onlineStatus">● V3.0 ONLINE</div>
 </header>
-
 <main>
- <h1>ULTRON AI V2.0</h1>
+ <h1>ULTRON AI V3.0</h1>
  <p class="sub">PERSONAL INTELLIGENCE SYSTEM</p>
-
  <div class="orb"></div>
-
- <p class="sub" id="state">मैं आपकी आवाज़ सुनने के लिए तैयार हूँ।</p>
-
+ <p class="sub" id="state">मैं तैयार हूँ। सवाल लिखें या आवाज़ से पूछें।</p>
  <section class="panel">
   <h3>◈ ULTRON CHAT</h3>
   <div id="chat">
-   <div class="msg bot">
-नमस्ते! मैं ULTRON हूँ।
-आप मुझसे लिखकर या आवाज़ से बात कर सकते हैं।
-अभी AI Brain का सुरक्षित कनेक्शन बाकी है।
-   </div>
+   <div class="msg bot">नमस्ते! मैं ULTRON हूँ।
+अब मैं सामान्य ऑफलाइन कमांड और Google पर वेब खोज खोल सकता हूँ।
+अभी पूर्ण AI Brain कनेक्ट नहीं है।</div>
   </div>
-
   <div class="inputrow">
    <input id="message" placeholder="अपना सवाल लिखें...">
    <button onclick="sendMessage()">SEND</button>
   </div>
-
   <div class="controls">
    <button class="voice" onclick="startVoice()">🎙 VOICE</button>
    <button class="secondary" onclick="stopVoice()">■ STOP</button>
   </div>
-
   <div class="controls">
-   <button class="secondary" onclick="clearChat()">CLEAR CHAT</button>
+   <button class="search" onclick="internetSearch()">🌐 INTERNET SEARCH</button>
    <button class="secondary" onclick="toggleSpeech()" id="speechBtn">🔊 VOICE ON</button>
   </div>
-
-  <p class="note" id="connection">
-   AI Brain: अभी कनेक्ट नहीं है। Demo Mode सक्रिय है।
-  </p>
+  <div class="controls">
+   <button class="secondary" onclick="clearChat()">CLEAR CHAT</button>
+  </div>
+  <p class="note" id="connection">स्थिति: Demo Mode। INTERNET SEARCH दबाने पर Google के परिणाम नए टैब में खुलेंगे। असली AI Brain अभी कनेक्ट नहीं है।</p>
  </section>
 </main>
-
-<footer>ULTRON AI · VERSION 2.0</footer>
-
+<footer>ULTRON AI · VERSION 3.0</footer>
 <script>
-
-// सुरक्षित AI सर्वर का URL बाद में यहाँ जोड़ा जाएगा।
-const AI_BACKEND_URL = "";
-
-let voiceEnabled = true;
-let recognition = null;
-
-const chat = document.getElementById("chat");
-const state = document.getElementById("state");
-
+let voiceEnabled=true, recognition=null;
+const chat=document.getElementById("chat");
+const state=document.getElementById("state");
 function addMessage(text,type){
- const div=document.createElement("div");
- div.className="msg "+type;
- div.textContent=text;
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+ const div=document.createElement("div"); div.className="msg "+type;
+ div.textContent=text; chat.appendChild(div); chat.scrollTop=chat.scrollHeight;
 }
-
 function speak(text){
  if(!voiceEnabled || !window.speechSynthesis)return;
  window.speechSynthesis.cancel();
-
  const speech=new SpeechSynthesisUtterance(text);
- speech.lang="hi-IN";
- speech.rate=0.95;
- window.speechSynthesis.speak(speech);
+ speech.lang="hi-IN"; speech.rate=.95; window.speechSynthesis.speak(speech);
 }
-
-async function sendMessage(){
- const input=document.getElementById("message");
- const text=input.value.trim();
-
- if(!text)return;
-
- addMessage(text,"user");
+function offlineReply(text){
+ const q=text.toLowerCase();
+ if(/namaste|नमस्ते|hello|हेलो/.test(q)) return "नमस्ते! मैं ULTRON हूँ। बताइए, मैं आपकी क्या मदद करूँ?";
+ if(/समय|time/.test(q)) return "सही स्थानीय समय देखने के लिए अपने मोबाइल की घड़ी देखें।";
+ if(/तुम कौन|कौन हो|who are you/.test(q)) return "मैं ULTRON AI V3.0 हूँ। अभी मेरे पास सीमित ऑफलाइन कमांड और Google वेब खोज लिंक है।";
+ if(/धन्यवाद|शुक्रिया|thank/.test(q)) return "आपका स्वागत है!";
+ if(/जोड़|plus|\\+/.test(q)) return "गणना के लिए सवाल इस तरह लिखें: 25 + 17";
+ const m=text.match(/(-?\\d+(?:\\.\\d+)?)\\s*([+*/-])\\s*(-?\\d+(?:\\.\\d+)?)/);
+ if(m){const a=Number(m[1]),b=Number(m[3]);let r;
+  if(m[2]==="+")r=a+b; else if(m[2]==="-")r=a-b; else if(m[2]==="*")r=a*b; else r=b===0?"शून्य से भाग नहीं कर सकते।":a/b;
+  return "उत्तर: "+r;
+ }
+ return "मैंने आपका सवाल समझा, लेकिन अभी मेरा पूरा AI Brain जुड़ा नहीं है। ऑनलाइन जानकारी के लिए INTERNET SEARCH दबाएँ।";
+}
+function internetSearch(){
+ const input=document.getElementById("message"), query=input.value.trim();
+ if(!query){state.textContent="पहले खोजने के लिए सवाल लिखें।";input.focus();return;}
+ addMessage("🌐 Google पर खोज: "+query,"user");
+ state.textContent="आपके सवाल के खोज परिणाम नए टैब में खुल रहे हैं...";
+ const searchUrl="https://www.google.com/search?q="+encodeURIComponent(query);
+ const opened=window.open(searchUrl,"_blank","noopener,noreferrer");
+ if(!opened){
+   state.textContent="नया टैब ब्लॉक हुआ। Chrome में Pop-ups की अनुमति दें या नीचे दिए लिंक को खोलें।";
+   addMessage("खोज खोलने के लिए यह लिंक दबाएँ: "+searchUrl,"bot");
+ } else {
+   addMessage("Google के खोज परिणाम नए टैब में खुल गए हैं। ULTRON में वापस आने के लिए पिछला टैब चुनें।","bot");
+   state.textContent="Google खोज शुरू हुई।";
+ }
  input.value="";
-
- if(AI_BACKEND_URL){
-  try{
-   state.textContent="ULTRON सोच रहा है...";
-   const response=await fetch(AI_BACKEND_URL,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({message:text})
-   });
-
-   if(!response.ok)throw new Error("Server error");
-
-   const data=await response.json();
-   const answer=data.reply;
-
-   if(!answer)throw new Error("Empty response");
-
-   addMessage(answer,"bot");
-   speak(answer);
-   state.textContent="ULTRON तैयार है।";
-   return;
-
-  }catch(error){
-   addMessage("AI सर्वर से कनेक्शन नहीं हो पाया।","bot");
-   state.textContent="Connection error";
-   return;
-  }
- }
-
- const answer="आपका संदेश मिल गया। अभी मैं Demo Mode में हूँ। मेरा असली AI Brain अभी कनेक्ट नहीं हुआ है।";
-
- addMessage(answer,"bot");
- speak(answer);
 }
-
+function sendMessage(){
+ const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+ addMessage(text,"user");input.value="";
+ const answer=offlineReply(text);addMessage(answer,"bot");speak(answer);
+}
 function startVoice(){
- const SpeechRecognition=
- window.SpeechRecognition ||
- window.webkitSpeechRecognition;
-
- if(!SpeechRecognition){
-  state.textContent="इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
-  return;
- }
-
- recognition=new SpeechRecognition();
- recognition.lang="hi-IN";
- recognition.continuous=false;
- recognition.interimResults=false;
-
- recognition.onstart=()=>{
-  state.textContent="🎙 ULTRON आपकी बात सुन रहा है...";
- };
-
- recognition.onresult=(event)=>{
-  const text=event.results[0][0].transcript;
-  document.getElementById("message").value=text;
-  state.textContent="आपकी आवाज़ समझ ली गई।";
-  sendMessage();
- };
-
- recognition.onerror=()=>{
-  state.textContent="माइक्रोफोन या Voice Recognition में समस्या है।";
- };
-
- recognition.onend=()=>{
-  if(state.textContent.includes("सुन रहा है")){
-   state.textContent="Voice बंद है।";
-  }
- };
-
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){state.textContent="इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";return;}
+ recognition=new SR();recognition.lang="hi-IN";recognition.continuous=false;recognition.interimResults=false;
+ recognition.onstart=()=>state.textContent="🎙 ULTRON आपकी बात सुन रहा है...";
+ recognition.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;state.textContent="आवाज़ समझ ली गई।";sendMessage();};
+ recognition.onerror=()=>state.textContent="माइक्रोफोन या Voice Recognition में समस्या है।";
+ recognition.onend=()=>{if(state.textContent.includes("सुन रहा है"))state.textContent="Voice बंद है।";};
  recognition.start();
 }
-
-function stopVoice(){
- if(recognition)recognition.stop();
- if(window.speechSynthesis)window.speechSynthesis.cancel();
- state.textContent="Voice बंद कर दी गई।";
-}
-
-function toggleSpeech(){
- voiceEnabled=!voiceEnabled;
- document.getElementById("speechBtn").textContent=
- voiceEnabled?"🔊 VOICE ON":"🔇 VOICE OFF";
- if(!voiceEnabled)window.speechSynthesis.cancel();
-}
-
-function clearChat(){
- chat.innerHTML="";
- addMessage("नई बातचीत शुरू हुई। मैं ULTRON हूँ।","bot");
-}
-
-document.getElementById("message")
-.addEventListener("keydown",function(e){
- if(e.key==="Enter")sendMessage();
-});
-
+function stopVoice(){if(recognition)recognition.stop();if(window.speechSynthesis)window.speechSynthesis.cancel();state.textContent="Voice बंद कर दी गई।";}
+function toggleSpeech(){voiceEnabled=!voiceEnabled;document.getElementById("speechBtn").textContent=voiceEnabled?"🔊 VOICE ON":"🔇 VOICE OFF";if(!voiceEnabled&&window.speechSynthesis)window.speechSynthesis.cancel();}
+function clearChat(){chat.innerHTML="";addMessage("नई बातचीत शुरू हुई। मैं ULTRON हूँ।","bot");}
+document.getElementById("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
 </script>
 </body>
 </html>
