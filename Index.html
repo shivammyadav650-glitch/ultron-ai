@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ULTRON AI V2.0</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070b16;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:18px;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #263653;
+}
+.logo{font-size:22px;font-weight:bold;color:#43caff}
+.status{color:#52e6b0;font-size:12px}
+main{max-width:650px;margin:auto;padding:20px}
+h1{text-align:center;font-size:30px}
+.sub{text-align:center;color:#92a9ca}
+.orb{
+ width:145px;height:145px;border-radius:50%;
+ margin:30px auto;
+ background:radial-gradient(circle,#c2ffff,#168aff 35%,#17216d 70%);
+ box-shadow:0 0 35px #168aff,0 0 75px #5230b8;
+ animation:pulse 2.5s infinite alternate;
+}
+@keyframes pulse{
+ to{transform:scale(1.07);filter:brightness(1.3)}
+}
+.panel{
+ background:#101a2c;padding:17px;
+ border:1px solid #283d5d;border-radius:18px;
+ margin-top:20px;
+}
+#chat{height:260px;overflow:auto}
+.msg{
+ padding:12px;margin:10px 0;border-radius:12px;
+ line-height:1.5;font-size:14px;white-space:pre-wrap;
+}
+.bot{background:#172d4b}
+.user{background:#29385c;text-align:right}
+.inputrow{display:flex;gap:7px;margin-top:12px}
+input{
+ min-width:0;flex:1;padding:13px;
+ border-radius:10px;background:#080f20;
+ color:white;border:1px solid #355078;
+}
+button{
+ border:0;border-radius:10px;padding:12px;
+ background:#168aff;color:white;font-weight:bold;
+}
+.controls{display:flex;gap:10px;margin-top:15px}
+.controls button{flex:1}
+.secondary{background:#273956}
+.voice{background:#633de0}
+.note{
+ color:#91a8c6;font-size:12px;line-height:1.6;
+ margin-top:15px;
+}
+footer{text-align:center;color:#61738e;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">◈ ULTRON AI</div>
+ <div class="status">● V2.0 ONLINE</div>
+</header>
+
+<main>
+ <h1>ULTRON AI V2.0</h1>
+ <p class="sub">PERSONAL INTELLIGENCE SYSTEM</p>
+
+ <div class="orb"></div>
+
+ <p class="sub" id="state">मैं आपकी आवाज़ सुनने के लिए तैयार हूँ।</p>
+
+ <section class="panel">
+  <h3>◈ ULTRON CHAT</h3>
+  <div id="chat">
+   <div class="msg bot">
+नमस्ते! मैं ULTRON हूँ।
+आप मुझसे लिखकर या आवाज़ से बात कर सकते हैं।
+अभी AI Brain का सुरक्षित कनेक्शन बाकी है।
+   </div>
+  </div>
+
+  <div class="inputrow">
+   <input id="message" placeholder="अपना सवाल लिखें...">
+   <button onclick="sendMessage()">SEND</button>
+  </div>
+
+  <div class="controls">
+   <button class="voice" onclick="startVoice()">🎙 VOICE</button>
+   <button class="secondary" onclick="stopVoice()">■ STOP</button>
+  </div>
+
+  <div class="controls">
+   <button class="secondary" onclick="clearChat()">CLEAR CHAT</button>
+   <button class="secondary" onclick="toggleSpeech()" id="speechBtn">🔊 VOICE ON</button>
+  </div>
+
+  <p class="note" id="connection">
+   AI Brain: अभी कनेक्ट नहीं है। Demo Mode सक्रिय है।
+  </p>
+ </section>
+</main>
+
+<footer>ULTRON AI · VERSION 2.0</footer>
+
+<script>
+
+// सुरक्षित AI सर्वर का URL बाद में यहाँ जोड़ा जाएगा।
+const AI_BACKEND_URL = "";
+
+let voiceEnabled = true;
+let recognition = null;
+
+const chat = document.getElementById("chat");
+const state = document.getElementById("state");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function speak(text){
+ if(!voiceEnabled || !window.speechSynthesis)return;
+ window.speechSynthesis.cancel();
+
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="hi-IN";
+ speech.rate=0.95;
+ window.speechSynthesis.speak(speech);
+}
+
+async function sendMessage(){
+ const input=document.getElementById("message");
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ addMessage(text,"user");
+ input.value="";
+
+ if(AI_BACKEND_URL){
+  try{
+   state.textContent="ULTRON सोच रहा है...";
+   const response=await fetch(AI_BACKEND_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({message:text})
+   });
+
+   if(!response.ok)throw new Error("Server error");
+
+   const data=await response.json();
+   const answer=data.reply;
+
+   if(!answer)throw new Error("Empty response");
+
+   addMessage(answer,"bot");
+   speak(answer);
+   state.textContent="ULTRON तैयार है।";
+   return;
+
+  }catch(error){
+   addMessage("AI सर्वर से कनेक्शन नहीं हो पाया।","bot");
+   state.textContent="Connection error";
+   return;
+  }
+ }
+
+ const answer="आपका संदेश मिल गया। अभी मैं Demo Mode में हूँ। मेरा असली AI Brain अभी कनेक्ट नहीं हुआ है।";
+
+ addMessage(answer,"bot");
+ speak(answer);
+}
+
+function startVoice(){
+ const SpeechRecognition=
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  state.textContent="इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
+  return;
+ }
+
+ recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ recognition.onstart=()=>{
+  state.textContent="🎙 ULTRON आपकी बात सुन रहा है...";
+ };
+
+ recognition.onresult=(event)=>{
+  const text=event.results[0][0].transcript;
+  document.getElementById("message").value=text;
+  state.textContent="आपकी आवाज़ समझ ली गई।";
+  sendMessage();
+ };
+
+ recognition.onerror=()=>{
+  state.textContent="माइक्रोफोन या Voice Recognition में समस्या है।";
+ };
+
+ recognition.onend=()=>{
+  if(state.textContent.includes("सुन रहा है")){
+   state.textContent="Voice बंद है।";
+  }
+ };
+
+ recognition.start();
+}
+
+function stopVoice(){
+ if(recognition)recognition.stop();
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+ state.textContent="Voice बंद कर दी गई।";
+}
+
+function toggleSpeech(){
+ voiceEnabled=!voiceEnabled;
+ document.getElementById("speechBtn").textContent=
+ voiceEnabled?"🔊 VOICE ON":"🔇 VOICE OFF";
+ if(!voiceEnabled)window.speechSynthesis.cancel();
+}
+
+function clearChat(){
+ chat.innerHTML="";
+ addMessage("नई बातचीत शुरू हुई। मैं ULTRON हूँ।","bot");
+}
+
+document.getElementById("message")
+.addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendMessage();
+});
+
+</script>
+</body>
+</html>
