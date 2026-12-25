@@ -3,135 +3,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ULTRON AI V3.0</title>
+<meta name="theme-color" content="#070b16">
+<title>ULTRON AI V4.0</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#070b16;color:#fff;font-family:Arial,sans-serif}
-header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263653}
-.logo{font-size:21px;font-weight:bold;color:#43caff}
-.status{color:#52e6b0;font-size:12px}
-main{max-width:680px;margin:auto;padding:18px}
-h1{text-align:center;font-size:29px}
-.sub{text-align:center;color:#92a9ca}
-.orb{width:145px;height:145px;border-radius:50%;margin:28px auto;background:radial-gradient(circle,#c2ffff,#168aff 35%,#17216d 70%);box-shadow:0 0 35px #168aff,0 0 75px #5230b8;animation:pulse 2.5s infinite alternate}
-@keyframes pulse{to{transform:scale(1.07);filter:brightness(1.3)}}
-.panel{background:#101a2c;padding:16px;border:1px solid #283d5d;border-radius:18px;margin-top:18px}
-#chat{height:330px;overflow:auto}
-.msg{padding:12px;margin:10px 0;border-radius:12px;line-height:1.55;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+header{padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263653;position:sticky;top:0;background:#070b16;z-index:5}
+.logo{font-size:20px;font-weight:bold;color:#43caff}
+.status{color:#52e6b0;font-size:11px}
+main{max-width:720px;margin:auto;padding:16px}
+h1{text-align:center;font-size:28px;margin:18px 0 6px}
+.sub{text-align:center;color:#92a9ca;font-size:13px}
+.orb{width:125px;height:125px;border-radius:50%;margin:24px auto;background:radial-gradient(circle,#c2ffff,#168aff 35%,#17216d 70%);box-shadow:0 0 35px #168aff,0 0 75px #5230b8;animation:pulse 2.5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.06);filter:brightness(1.25)}}
+.panel{background:#101a2c;padding:15px;border:1px solid #283d5d;border-radius:18px;margin-top:16px}
+#chat{height:340px;overflow:auto;scroll-behavior:smooth}
+.msg{padding:11px;margin:9px 0;border-radius:12px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot{background:#172d4b}
 .user{background:#29385c;text-align:right}
-.inputrow{display:flex;gap:7px;margin-top:12px}
-input{min-width:0;flex:1;padding:13px;border-radius:10px;background:#080f20;color:white;border:1px solid #355078;font-size:15px}
-button{border:0;border-radius:10px;padding:12px;background:#168aff;color:white;font-weight:bold;font-size:14px}
-.controls{display:flex;gap:9px;margin-top:12px}
+.inputrow{display:flex;gap:7px;margin-top:10px}
+input[type=text]{min-width:0;flex:1;padding:13px;border-radius:10px;background:#080f20;color:white;border:1px solid #355078;font-size:15px}
+button{border:0;border-radius:10px;padding:11px;background:#168aff;color:white;font-weight:bold;font-size:13px;cursor:pointer}
+button:disabled{opacity:.5}
+.controls{display:flex;gap:8px;margin-top:10px}
 .controls button{flex:1}
 .secondary{background:#273956}
 .voice{background:#633de0}
 .search{background:#087f69}
-.note{color:#91a8c6;font-size:12px;line-height:1.6;margin-top:14px}
+.attach{background:#7652bd}
+.note{color:#91a8c6;font-size:12px;line-height:1.6;margin-top:12px}
+#previewWrap{display:none;margin-top:10px}
+#preview{max-width:100%;max-height:180px;border-radius:12px;border:1px solid #355078}
 a{color:#72caff}
-footer{text-align:center;color:#61738e;padding:22px;font-size:12px}
+footer{text-align:center;color:#61738e;padding:20px;font-size:12px}
+.small{font-size:11px;color:#8ea5c5}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">◈ ULTRON AI</div>
- <div class="status" id="onlineStatus">● V3.0 ONLINE</div>
+ <div class="status" id="onlineStatus">● V4.0 READY</div>
 </header>
 <main>
- <h1>ULTRON AI V3.0</h1>
+ <h1>ULTRON AI V4.0</h1>
  <p class="sub">PERSONAL INTELLIGENCE SYSTEM</p>
  <div class="orb"></div>
- <p class="sub" id="state">मैं तैयार हूँ। सवाल लिखें या आवाज़ से पूछें।</p>
+ <p class="sub" id="state">मैं तैयार हूँ। लिखें, बोलें या फोटो चुनें।</p>
+
  <section class="panel">
   <h3>◈ ULTRON CHAT</h3>
-  <div id="chat">
-   <div class="msg bot">नमस्ते! मैं ULTRON हूँ।
-अब मैं सामान्य ऑफलाइन कमांड और Google पर वेब खोज खोल सकता हूँ।
-अभी पूर्ण AI Brain कनेक्ट नहीं है।</div>
+  <div id="chat" aria-live="polite">
+   <div class="msg bot">नमस्ते! मैं ULTRON V4.0 हूँ।\nमेरी Voice, Google Search और इस डिवाइस पर Chat Memory उपलब्ध हैं। असली AI Brain और फोटो विश्लेषण चालू करने के लिए सुरक्षित Backend जोड़ना बाकी है।</div>
   </div>
   <div class="inputrow">
-   <input id="message" placeholder="अपना सवाल लिखें...">
-   <button onclick="sendMessage()">SEND</button>
+   <input id="message" type="text" placeholder="अपना सवाल लिखें..." autocomplete="off">
+   <button id="sendBtn" onclick="sendMessage()">SEND</button>
   </div>
   <div class="controls">
    <button class="voice" onclick="startVoice()">🎙 VOICE</button>
    <button class="secondary" onclick="stopVoice()">■ STOP</button>
   </div>
   <div class="controls">
-   <button class="search" onclick="internetSearch()">🌐 INTERNET SEARCH</button>
+   <button class="search" onclick="internetSearch()">🌐 GOOGLE SEARCH</button>
    <button class="secondary" onclick="toggleSpeech()" id="speechBtn">🔊 VOICE ON</button>
   </div>
   <div class="controls">
+   <button class="attach" onclick="document.getElementById('photoInput').click()">📷 ADD PHOTO</button>
    <button class="secondary" onclick="clearChat()">CLEAR CHAT</button>
   </div>
-  <p class="note" id="connection">स्थिति: Demo Mode। INTERNET SEARCH दबाने पर Google के परिणाम नए टैब में खुलेंगे। असली AI Brain अभी कनेक्ट नहीं है।</p>
+  <input id="photoInput" type="file" accept="image/*" hidden onchange="handlePhoto(event)">
+  <div id="previewWrap">
+   <img id="preview" alt="Selected photo preview">
+   <div class="controls"><button class="secondary" onclick="removePhoto()">REMOVE PHOTO</button></div>
+  </div>
+  <p class="note" id="connection">स्थिति: Local Mode। बातचीत इसी ब्राउज़र में सेव होती है। Google Search नए टैब में खुलेगा। फोटो अभी केवल चुनी/देखी जा सकती है; AI से उसका विश्लेषण करने के लिए सुरक्षित Backend जरूरी है।</p>
+  <p class="small">Privacy: Memory इस डिवाइस के browser storage में रहती है। CLEAR CHAT से बातचीत मिटेगी।</p>
  </section>
 </main>
-<footer>ULTRON AI · VERSION 3.0</footer>
+<footer>ULTRON AI · VERSION 4.0</footer>
 <script>
-let voiceEnabled=true, recognition=null;
+/*
+  SAFE BACKEND SETUP:
+  1) Deploy your own HTTPS backend.
+  2) Keep provider/API secrets ONLY on that backend.
+  3) Set BACKEND_URL below to your backend endpoint.
+  Never paste secret API keys into this public HTML/GitHub repository.
+  Expected request: POST JSON {message, history}
+  Optional image request: POST multipart/form-data with fields "message" and "image".
+  Expected response: JSON {reply:"..."}.
+*/
+const BACKEND_URL = ""; // Example: "https://your-domain.example/api/chat"
+
+let voiceEnabled=true, recognition=null, selectedPhoto=null, busy=false;
 const chat=document.getElementById("chat");
 const state=document.getElementById("state");
-function addMessage(text,type){
- const div=document.createElement("div"); div.className="msg "+type;
- div.textContent=text; chat.appendChild(div); chat.scrollTop=chat.scrollHeight;
+const messageInput=document.getElementById("message");
+const HISTORY_KEY="ultron_v4_history";
+let history=loadHistory();
+
+function loadHistory(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+  return Array.isArray(saved)?saved.slice(-30):[];
+ }catch(e){return [];}
+}
+function saveHistory(){
+ try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(-30)));}
+ catch(e){state.textContent="इस browser में Memory save नहीं हो सकी।";}
+}
+function addMessage(text,type,save=true){
+ const div=document.createElement("div");div.className="msg "+type;div.textContent=text;
+ chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
+ if(save && (type==="user"||type==="bot")){
+  history.push({role:type==="user"?"user":"assistant",content:text});
+  history=history.slice(-30);saveHistory();
+ }
+}
+function renderHistory(){
+ if(!history.length)return;
+ chat.innerHTML="";
+ history.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="msg "+(item.role==="user"?"user":"bot");
+  div.textContent=item.content;chat.appendChild(div);
+ });
+ chat.scrollTop=chat.scrollHeight;
 }
 function speak(text){
- if(!voiceEnabled || !window.speechSynthesis)return;
+ if(!voiceEnabled||!window.speechSynthesis)return;
  window.speechSynthesis.cancel();
- const speech=new SpeechSynthesisUtterance(text);
- speech.lang="hi-IN"; speech.rate=.95; window.speechSynthesis.speak(speech);
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="hi-IN";utterance.rate=.95;
+ window.speechSynthesis.speak(utterance);
 }
 function offlineReply(text){
  const q=text.toLowerCase();
- if(/namaste|नमस्ते|hello|हेलो/.test(q)) return "नमस्ते! मैं ULTRON हूँ। बताइए, मैं आपकी क्या मदद करूँ?";
- if(/समय|time/.test(q)) return "सही स्थानीय समय देखने के लिए अपने मोबाइल की घड़ी देखें।";
- if(/तुम कौन|कौन हो|who are you/.test(q)) return "मैं ULTRON AI V3.0 हूँ। अभी मेरे पास सीमित ऑफलाइन कमांड और Google वेब खोज लिंक है।";
- if(/धन्यवाद|शुक्रिया|thank/.test(q)) return "आपका स्वागत है!";
- if(/जोड़|plus|\\+/.test(q)) return "गणना के लिए सवाल इस तरह लिखें: 25 + 17";
- const m=text.match(/(-?\\d+(?:\\.\\d+)?)\\s*([+*/-])\\s*(-?\\d+(?:\\.\\d+)?)/);
- if(m){const a=Number(m[1]),b=Number(m[3]);let r;
-  if(m[2]==="+")r=a+b; else if(m[2]==="-")r=a-b; else if(m[2]==="*")r=a*b; else r=b===0?"शून्य से भाग नहीं कर सकते।":a/b;
+ if(/namaste|नमस्ते|hello|हेलो/.test(q))return "नमस्ते! मैं ULTRON हूँ। बताइए, मैं आपकी क्या मदद करूँ?";
+ if(/तुम कौन|कौन हो|who are you/.test(q))return "मैं ULTRON AI V4.0 हूँ। मेरी Voice, Google Search और स्थानीय Chat Memory उपलब्ध हैं। असली AI Brain अभी Backend से कनेक्ट नहीं है।";
+ if(/धन्यवाद|शुक्रिया|thank/.test(q))return "आपका स्वागत है!";
+ if(/समय|time/.test(q))return "आपके डिवाइस का समय: "+new Date().toLocaleTimeString("hi-IN");
+ const m=text.match(/(-?\d+(?:\.\d+)?)\s*([+*/-])\s*(-?\d+(?:\.\d+)?)/);
+ if(m){
+  const a=Number(m[1]),b=Number(m[3]);let r;
+  if(m[2]==="+")r=a+b;else if(m[2]==="-")r=a-b;else if(m[2]==="*")r=a*b;else r=b===0?"शून्य से भाग नहीं कर सकते।":a/b;
   return "उत्तर: "+r;
  }
- return "मैंने आपका सवाल समझा, लेकिन अभी मेरा पूरा AI Brain जुड़ा नहीं है। ऑनलाइन जानकारी के लिए INTERNET SEARCH दबाएँ।";
+ return "यह काम करने के लिए मुझे असली AI Brain चाहिए। अभी आप Google Search इस्तेमाल कर सकते हैं।";
+}
+async function askBackend(text){
+ if(!BACKEND_URL)return null;
+ const response=await fetch(BACKEND_URL,{
+  method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({message:text,history:history.slice(-20)})
+ });
+ if(!response.ok)throw new Error("Backend response: "+response.status);
+ const data=await response.json();
+ if(typeof data.reply!=="string")throw new Error("Backend से सही reply नहीं मिला।");
+ return data.reply;
+}
+async function sendMessage(){
+ const text=messageInput.value.trim();if(!text||busy)return;
+ messageInput.value="";addMessage(text,"user");busy=true;
+ document.getElementById("sendBtn").disabled=true;
+ state.textContent="ULTRON जवाब तैयार कर रहा है...";
+ try{
+  const answer=await askBackend(text);
+  const reply=answer||offlineReply(text);
+  addMessage(reply,"bot");speak(reply);
+  state.textContent=answer?"AI Backend connected.":"Local Mode: AI Brain अभी कनेक्ट नहीं है।";
+ }catch(err){
+  const reply="AI Backend से कनेक्शन नहीं हो पाया। इंटरनेट और Backend URL जाँचें।";
+  addMessage(reply,"bot");state.textContent="Backend connection error.";
+ }
+ finally{busy=false;document.getElementById("sendBtn").disabled=false;}
 }
 function internetSearch(){
- const input=document.getElementById("message"), query=input.value.trim();
- if(!query){state.textContent="पहले खोजने के लिए सवाल लिखें।";input.focus();return;}
- addMessage("🌐 Google पर खोज: "+query,"user");
- state.textContent="आपके सवाल के खोज परिणाम नए टैब में खुल रहे हैं...";
- const searchUrl="https://www.google.com/search?q="+encodeURIComponent(query);
- const opened=window.open(searchUrl,"_blank","noopener,noreferrer");
- if(!opened){
-   state.textContent="नया टैब ब्लॉक हुआ। Chrome में Pop-ups की अनुमति दें या नीचे दिए लिंक को खोलें।";
-   addMessage("खोज खोलने के लिए यह लिंक दबाएँ: "+searchUrl,"bot");
- } else {
-   addMessage("Google के खोज परिणाम नए टैब में खुल गए हैं। ULTRON में वापस आने के लिए पिछला टैब चुनें।","bot");
-   state.textContent="Google खोज शुरू हुई।";
- }
- input.value="";
-}
-function sendMessage(){
- const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
- addMessage(text,"user");input.value="";
- const answer=offlineReply(text);addMessage(answer,"bot");speak(answer);
+ const query=messageInput.value.trim();
+ if(!query){state.textContent="पहले खोजने के लिए सवाल लिखें।";messageInput.focus();return;}
+ addMessage("Google पर खोज: "+query,"user");
+ const url="https://www.google.com/search?q="+encodeURIComponent(query);
+ const tab=window.open(url,"_blank");
+ if(!tab)addMessage("Pop-up block हुआ। यह खोज लिंक खोलें: "+url,"bot");
+ else addMessage("Google के खोज परिणाम नए टैब में खुल गए हैं।","bot");
+ state.textContent="Google Search शुरू हुई।";
 }
 function startVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){state.textContent="इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";return;}
- recognition=new SR();recognition.lang="hi-IN";recognition.continuous=false;recognition.interimResults=false;
- recognition.onstart=()=>state.textContent="🎙 ULTRON आपकी बात सुन रहा है...";
- recognition.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;state.textContent="आवाज़ समझ ली गई।";sendMessage();};
- recognition.onerror=()=>state.textContent="माइक्रोफोन या Voice Recognition में समस्या है।";
- recognition.onend=()=>{if(state.textContent.includes("सुन रहा है"))state.textContent="Voice बंद है।";};
- recognition.start();
+ if(!SR){state.textContent="इस browser में Voice Recognition उपलब्ध नहीं है। Chrome में HTTPS वेबसाइट खोलें।";return;}
+ try{
+  recognition=new SR();recognition.lang="hi-IN";recognition.continuous=false;recognition.interimResults=false;
+  recognition.onstart=()=>state.textContent="🎙 ULTRON सुन रहा है...";
+  recognition.onresult=e=>{messageInput.value=e.results[0][0].transcript;state.textContent="आवाज़ समझ ली गई।";sendMessage();};
+  recognition.onerror=()=>state.textContent="Microphone या Voice Recognition में समस्या है।";
+  recognition.onend=()=>{if(state.textContent.includes("सुन रहा है"))state.textContent="Voice बंद है।";};
+  recognition.start();
+ }catch(e){state.textContent="Voice शुरू नहीं हो सकी। Microphone permission जाँचें।";}
 }
-function stopVoice(){if(recognition)recognition.stop();if(window.speechSynthesis)window.speechSynthesis.cancel();state.textContent="Voice बंद कर दी गई।";}
-function toggleSpeech(){voiceEnabled=!voiceEnabled;document.getElementById("speechBtn").textContent=voiceEnabled?"🔊 VOICE ON":"🔇 VOICE OFF";if(!voiceEnabled&&window.speechSynthesis)window.speechSynthesis.cancel();}
-function clearChat(){chat.innerHTML="";addMessage("नई बातचीत शुरू हुई। मैं ULTRON हूँ।","bot");}
-document.getElementById("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+function stopVoice(){
+ if(recognition){try{recognition.stop();}catch(e){}}
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+ state.textContent="Voice बंद कर दी गई।";
+}
+function toggleSpeech(){
+ voiceEnabled=!voiceEnabled;
+ document.getElementById("speechBtn").textContent=voiceEnabled?"🔊 VOICE ON":"🔇 VOICE OFF";
+ if(!voiceEnabled&&window.speechSynthesis)window.speechSynthesis.cancel();
+}
+function clearChat(){
+ if(!confirm("क्या आप इस browser में सेव की गई पूरी ULTRON बातचीत मिटाना चाहते हैं?"))return;
+ history=[];localStorage.removeItem(HISTORY_KEY);chat.innerHTML="";
+ addMessage("नई बातचीत शुरू हुई। मैं ULTRON V4.0 हूँ।","bot",false);
+ state.textContent="Chat Memory साफ़ कर दी गई।";
+}
+function handlePhoto(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){state.textContent="कृपया image file चुनें।";return;}
+ if(file.size>8*1024*1024){state.textContent="फोटो 8 MB से छोटी चुनें।";return;}
+ selectedPhoto=file;
+ const reader=new FileReader();
+ reader.onload=()=>{document.getElementById("preview").src=reader.result;document.getElementById("previewWrap").style.display="block";};
+ reader.readAsDataURL(file);
+ state.textContent="फोटो चुनी गई। विश्लेषण के लिए Vision-enabled Backend जरूरी है।";
+}
+function removePhoto(){
+ selectedPhoto=null;document.getElementById("photoInput").value="";
+ document.getElementById("preview").removeAttribute("src");
+ document.getElementById("previewWrap").style.display="none";
+}
+messageInput.addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+renderHistory();
 </script>
 </body>
 </html>
